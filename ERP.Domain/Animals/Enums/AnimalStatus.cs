@@ -5,6 +5,5 @@
         Received = 1,
         Slaughtered = 2,
         Dead = 3,
-        Rejected = 4,
     }
 }

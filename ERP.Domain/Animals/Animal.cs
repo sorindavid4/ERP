@@ -21,5 +21,9 @@ namespace ERP.Domain.Animals
 
         public Shipment Shipment { get; private set; } = null!;
 
+        public Guid? SlaughterId { get; private set; }
+
+        public Slaughter.Slaughter? Slaughter { get; private set; }
+
     }
 }
