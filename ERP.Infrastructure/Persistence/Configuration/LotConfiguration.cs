@@ -4,9 +4,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ERP.Infrastructure.Persistence.Configuration
 {
-    public class LotConfiguration : IEntityTypeConfiguration<LotEntity>
+    public class LotConfiguration : IEntityTypeConfiguration<Lot>
     {
-        public void Configure(EntityTypeBuilder<LotEntity> builder)
+        public void Configure(EntityTypeBuilder<Lot> builder)
         {
             builder.ToTable("Lots");
 
@@ -39,12 +39,12 @@ namespace ERP.Infrastructure.Persistence.Configuration
                 .UsingEntity<Dictionary<string, object>>(
                     "LotParents",
                     right => right
-                        .HasOne<LotEntity>()
+                        .HasOne<Lot>()
                         .WithMany()
                         .HasForeignKey("ParentLotId")
                         .OnDelete(DeleteBehavior.Restrict),
                     left => left
-                        .HasOne<LotEntity>()
+                        .HasOne<Lot>()
                         .WithMany()
                         .HasForeignKey("ChildLotId")
                         .OnDelete(DeleteBehavior.Restrict),

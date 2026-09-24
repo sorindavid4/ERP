@@ -1,6 +1,6 @@
 ﻿namespace ERP.Infrastructure.Persistence.Entities
 {
-    public class SupplierEntity
+    public class Supplier
     {
         public Guid Id { get; set; }
 
@@ -14,7 +14,7 @@
 
         public string? PhoneNumber { get; set; }
 
-        public ICollection<ShipmentEntity> Shipments { get; set; }
-            = new List<ShipmentEntity>();
+        public ICollection<Shipment> Shipments { get; set; }
+            = new List<Shipment>();
     }
 }

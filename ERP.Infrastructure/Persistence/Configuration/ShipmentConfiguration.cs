@@ -4,9 +4,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ERP.Infrastructure.Persistence.Configuration
 {
-    public class ShipmentConfiguration : IEntityTypeConfiguration<ShipmentEntity>
+    public class ShipmentConfiguration : IEntityTypeConfiguration<Shipment>
     {
-        public void Configure(EntityTypeBuilder<ShipmentEntity> builder)
+        public void Configure(EntityTypeBuilder<Shipment> builder)
         {
             builder.ToTable("Shipments");
 

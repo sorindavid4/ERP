@@ -1,6 +1,6 @@
 ﻿namespace ERP.Infrastructure.Persistence.Entities
 {
-    public class ShipmentEntity
+    public class Shipment
     {
         public Guid Id { get; set; }
 
@@ -18,8 +18,8 @@
 
         public string? DocumentNumber { get; set; }
 
-        public SupplierEntity Supplier { get; set; } = null!;
+        public Supplier Supplier { get; set; } = null!;
 
-        public LotEntity Lot { get; set; } = null!;
+        public Lot Lot { get; set; } = null!;
     }
 }

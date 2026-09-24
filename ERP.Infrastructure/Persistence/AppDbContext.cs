@@ -10,11 +10,11 @@ namespace ERP.Infrastructure.Persistence
         {
         }
 
-        public DbSet<SupplierEntity> Suppliers => Set<SupplierEntity>();
+        public DbSet<Supplier> Suppliers => Set<Supplier>();
 
-        public DbSet<ShipmentEntity> Shipments => Set<ShipmentEntity>();
+        public DbSet<Shipment> Shipments => Set<Shipment>();
 
-        public DbSet<LotEntity> Lots => Set<LotEntity>();
+        public DbSet<Lot> Lots => Set<Lot>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
