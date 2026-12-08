@@ -1,0 +1,952 @@
+diff --git a/ERP.Application/Slaughters/DTOs/CarcassRequest.cs b/ERP.Application/Slaughters/DTOs/CarcassRequest.cs
+--- a/ERP.Application/Slaughters/DTOs/CarcassRequest.cs
++++ b/ERP.Application/Slaughters/DTOs/CarcassRequest.cs
+@@ -1,11 +1,12 @@
+-﻿namespace ERP.Application.Slaughters.DTOs
+-{
+-    public class CarcassRequest
+-    {
+-        public decimal Weight { get; set; }
+-        public decimal LegsWeight { get; set; }
+-        public decimal HeadWeight { get; set; }
+-        public decimal JowlWeight { get; set; }
+-        public decimal OrgansWeight { get; set; }
+-    }
+-}
++﻿namespace ERP.Application.Slaughters.DTOs
++{
++    public class CarcassRequest
++    {
++        public decimal Price { get; set; }
++        public decimal Weight { get; set; }
++        public decimal LegsWeight { get; set; }
++        public decimal HeadWeight { get; set; }
++        public decimal JowlWeight { get; set; }
++        public decimal OrgansWeight { get; set; }
++    }
++}
+diff --git a/ERP.Application/Slaughters/DTOs/CarcassResponse.cs b/ERP.Application/Slaughters/DTOs/CarcassResponse.cs
+--- a/ERP.Application/Slaughters/DTOs/CarcassResponse.cs
++++ b/ERP.Application/Slaughters/DTOs/CarcassResponse.cs
+@@ -1,18 +1,19 @@
+-﻿using ERP.Domain.ValueObjects.Slaughter;
+-
+-namespace ERP.Application.Slaughters.DTOs
+-{
+-    public class CarcassResponse
+-    {
+-        public Guid Id { get; set; }
+-
+-        public Guid LotId { get; set; }
+-
+-        public string LotNumber { get; set; } = null!;
+-
+-        public decimal Weight { get; set; }
+-
+-        public DateTime CreatedAt { get; set; }
+-        public CarcassStatus Status { get; set; }
+-    }
+-}
++﻿using ERP.Domain.ValueObjects.Slaughter;
++
++namespace ERP.Application.Slaughters.DTOs
++{
++    public class CarcassResponse
++    {
++        public Guid Id { get; set; }
++
++        public Guid LotId { get; set; }
++
++        public string LotNumber { get; set; } = null!;
++
++        public decimal Price { get; set; }
++        public decimal Weight { get; set; }
++
++        public DateTime CreatedAt { get; set; }
++        public CarcassStatus Status { get; set; }
++    }
++}
+diff --git a/ERP.Infrastructure/Persistence/Entities/Carcass.cs b/ERP.Infrastructure/Persistence/Entities/Carcass.cs
+--- a/ERP.Infrastructure/Persistence/Entities/Carcass.cs
++++ b/ERP.Infrastructure/Persistence/Entities/Carcass.cs
+@@ -1,32 +1,34 @@
+-﻿using ERP.Domain.ValueObjects.Slaughter;
+-
+-namespace ERP.Infrastructure.Persistence.Entities
+-{
+-    public class Carcass
+-    {
+-        public Guid Id { get; set; }
+-
+-        public Guid LotId { get; set; }
+-        public Guid SlaughterId { get; set; }
+-
+-        public decimal Weight { get; set; }
+-
+-        public decimal HeadWeight { get; set; }
+-
+-        public decimal LegsWeight { get; set; }
+-
+-        public decimal JowlWeight { get; set; }
+-
+-        public decimal OrgansWeight { get; set; }
+-
+-        public DateTime CreatedAt { get; set; }
+-        
+-        public CarcassStatus Status { get; set; }
+-
+-        public Slaughter Slaughter { get; set; } = null!;
+-        public Lot Lot { get; set; } = null!;
+-
+-        public ICollection<CuttingCarcass> CuttingCarcasses { get; set; }
+-    = new List<CuttingCarcass>();
+-    }
+-}
++﻿using ERP.Domain.ValueObjects.Slaughter;
++
++namespace ERP.Infrastructure.Persistence.Entities
++{
++    public class Carcass
++    {
++        public Guid Id { get; set; }
++
++        public Guid LotId { get; set; }
++        public Guid SlaughterId { get; set; }
++
++        public decimal Price { get; set; }
++
++        public decimal Weight { get; set; }
++
++        public decimal HeadWeight { get; set; }
++
++        public decimal LegsWeight { get; set; }
++
++        public decimal JowlWeight { get; set; }
++
++        public decimal OrgansWeight { get; set; }
++
++        public DateTime CreatedAt { get; set; }
++        
++        public CarcassStatus Status { get; set; }
++
++        public Slaughter Slaughter { get; set; } = null!;
++        public Lot Lot { get; set; } = null!;
++
++        public ICollection<CuttingCarcass> CuttingCarcasses { get; set; }
++    = new List<CuttingCarcass>();
++    }
++}
+diff --git a/ERP.Infrastructure/Persistence/Configuration/CarcassConfiguration.cs b/ERP.Infrastructure/Persistence/Configuration/CarcassConfiguration.cs
+--- a/ERP.Infrastructure/Persistence/Configuration/CarcassConfiguration.cs
++++ b/ERP.Infrastructure/Persistence/Configuration/CarcassConfiguration.cs
+@@ -1,40 +1,44 @@
+-﻿using ERP.Infrastructure.Persistence.Entities;
+-using Microsoft.EntityFrameworkCore;
+-using Microsoft.EntityFrameworkCore.Metadata.Builders;
+-
+-namespace ERP.Infrastructure.Persistence.Configuration
+-{
+-    public class CarcassConfiguration : IEntityTypeConfiguration<Carcass>
+-    {
+-        public void Configure(EntityTypeBuilder<Carcass> builder)
+-        {
+-            builder.ToTable("Carcasses");
+-
+-            builder.HasKey(x => x.Id);
+-
+-            builder.Property(x => x.Id)
+-                .ValueGeneratedOnAdd()
+-                .HasDefaultValueSql("NEWSEQUENTIALID()");
+-
+-            builder.Property(x => x.Weight)
+-                .IsRequired()
+-                .HasPrecision(18, 2);
+-
+-            builder.Property(x => x.CreatedAt)
+-                .IsRequired();
+-
+-            builder.HasOne(x => x.Slaughter)
+-                .WithMany(x => x.Carcasses)
+-                .HasForeignKey(x => x.SlaughterId)
+-                .OnDelete(DeleteBehavior.Cascade);
+-
+-            builder.HasOne(x => x.Lot)
+-                .WithMany()
+-                .HasForeignKey(x => x.LotId)
+-                .OnDelete(DeleteBehavior.Restrict);
+-
+-            builder.HasIndex(x => x.SlaughterId);
+-            builder.HasIndex(x => x.LotId);
+-        }
+-    }
+-}
++﻿using ERP.Infrastructure.Persistence.Entities;
++using Microsoft.EntityFrameworkCore;
++using Microsoft.EntityFrameworkCore.Metadata.Builders;
++
++namespace ERP.Infrastructure.Persistence.Configuration
++{
++    public class CarcassConfiguration : IEntityTypeConfiguration<Carcass>
++    {
++        public void Configure(EntityTypeBuilder<Carcass> builder)
++        {
++            builder.ToTable("Carcasses");
++
++            builder.HasKey(x => x.Id);
++
++            builder.Property(x => x.Id)
++                .ValueGeneratedOnAdd()
++                .HasDefaultValueSql("NEWSEQUENTIALID()");
++
++            builder.Property(x => x.Price)
++                .IsRequired()
++                .HasPrecision(18, 2);
++
++            builder.Property(x => x.Weight)
++                .IsRequired()
++                .HasPrecision(18, 2);
++
++            builder.Property(x => x.CreatedAt)
++                .IsRequired();
++
++            builder.HasOne(x => x.Slaughter)
++                .WithMany(x => x.Carcasses)
++                .HasForeignKey(x => x.SlaughterId)
++                .OnDelete(DeleteBehavior.Cascade);
++
++            builder.HasOne(x => x.Lot)
++                .WithMany()
++                .HasForeignKey(x => x.LotId)
++                .OnDelete(DeleteBehavior.Restrict);
++
++            builder.HasIndex(x => x.SlaughterId);
++            builder.HasIndex(x => x.LotId);
++        }
++    }
++}
+diff --git a/ERP.Application/Slaughters/Validators/CarcassValidator.cs b/ERP.Application/Slaughters/Validators/CarcassValidator.cs
+--- a/ERP.Application/Slaughters/Validators/CarcassValidator.cs
++++ b/ERP.Application/Slaughters/Validators/CarcassValidator.cs
+@@ -1,16 +1,20 @@
+-﻿using ERP.Application.Slaughters.DTOs;
+-using FluentValidation;
+-
+-namespace ERP.Application.Slaughters.Validators
+-{
+-    public class CarcassValidator
+-    : AbstractValidator<CarcassRequest>
+-    {
+-        public CarcassValidator()
+-        {
+-            RuleFor(x => x.Weight)
+-                .GreaterThan(0)
+-                .WithMessage("Carcass weight must be greater than 0.");
+-        }
+-    }
+-}
++﻿using ERP.Application.Slaughters.DTOs;
++using FluentValidation;
++
++namespace ERP.Application.Slaughters.Validators
++{
++    public class CarcassValidator
++    : AbstractValidator<CarcassRequest>
++    {
++        public CarcassValidator()
++        {
++            RuleFor(x => x.Price)
++                .GreaterThanOrEqualTo(0)
++                .PrecisionScale(18, 2, true);
++
++            RuleFor(x => x.Weight)
++                .GreaterThan(0)
++                .WithMessage("Carcass weight must be greater than 0.");
++        }
++    }
++}
+diff --git a/ERP.Infrastructure/Services/SlaughterService.cs b/ERP.Infrastructure/Services/SlaughterService.cs
+--- a/ERP.Infrastructure/Services/SlaughterService.cs
++++ b/ERP.Infrastructure/Services/SlaughterService.cs
+@@ -1,339 +1,343 @@
+-﻿using ERP.Application.Lots;
+-using ERP.Application.Slaughters;
+-using ERP.Application.Slaughters.DTOs;
+-using ERP.Domain.ValueObjects.Animals.Enums;
+-using ERP.Domain.ValueObjects.Lots.Enums;
+-using ERP.Domain.ValueObjects.Slaughter;
+-using ERP.Infrastructure.Persistence;
+-using ERP.Infrastructure.Persistence.Entities;
+-using Microsoft.EntityFrameworkCore;
+-
+-namespace ERP.Infrastructure.Services
+-{
+-    public class SlaughterService : ISlaughterService
+-    {
+-        private readonly AppDbContext _dbContext;
+-        private readonly ILotNumberService _lotNumberService;
+-
+-        public SlaughterService(AppDbContext dbContext, ILotNumberService lotNumberService)
+-        {
+-            _dbContext = dbContext;
+-            _lotNumberService = lotNumberService;
+-        }
+-
+-        public async Task<SlaughterResponse> CreateAsync(CreateSlaughterRequest request)
+-        {
+-            await using var transaction =
+-                await _dbContext.Database.BeginTransactionAsync();
+-
+-            var shipmentIds = request.Shipments
+-                .Select(x => x.ShipmentId)
+-                .Distinct()
+-                .ToList();
+-
+-            var shipments = await _dbContext.Shipments
+-                .Include(x => x.Lot)
+-                .Where(x => shipmentIds.Contains(x.Id))
+-                .ToListAsync();
+-
+-            if (shipments.Count != shipmentIds.Count)
+-            {
+-                var foundIds = shipments
+-                    .Select(x => x.Id)
+-                    .ToHashSet();
+-
+-                var missingIds = shipmentIds
+-                    .Where(x => !foundIds.Contains(x))
+-                    .ToList();
+-
+-                throw new InvalidOperationException(
+-                    $"The following shipments were not found: " +
+-                    $"{string.Join(", ", missingIds)}");
+-            }
+-
+-            // 3. Validate available animals
+-            foreach (var shipmentRequest in request.Shipments)
+-            {
+-                var availableAnimalsCount =
+-                    await _dbContext.Animals
+-                        .CountAsync(x =>
+-                            x.ShipmentId == shipmentRequest.ShipmentId &&
+-                            x.Status == AnimalStatus.Received);
+-
+-                if (shipmentRequest.AnimalsCount > availableAnimalsCount)
+-                {
+-                    var shipment = shipments.First(
+-                        x => x.Id == shipmentRequest.ShipmentId);
+-
+-                    throw new InvalidOperationException(
+-                        $"Shipment '{shipment.Lot.Number}' has only " +
+-                        $"{availableAnimalsCount} animals available for slaughter.");
+-                }
+-            }
+-
+-            // 4. Create Slaughter Lot
+-            var slaughterLotNumber =
+-                await _lotNumberService.GenerateAsync(
+-                    LotType.Slaughter);
+-
+-            var slaughterLot = new Lot
+-            {
+-                Number = slaughterLotNumber,
+-                CreatedAt = DateTime.UtcNow,
+-                Type = LotType.Slaughter
+-            };
+-
+-            // 5. Add source Shipment Lots as Parent Lots
+-            foreach (var shipment in shipments)
+-            {
+-                slaughterLot.ParentLots.Add(shipment.Lot);
+-            }
+-
+-            // 6. Create Slaughter
+-            var slaughter = new Slaughter
+-            {
+-                Lot = slaughterLot,
+-                SlaughterDate = request.SlaughterDate
+-            };
+-
+-            // 7. Select animals and mark them as Slaughtered
+-            foreach (var shipmentRequest in request.Shipments)
+-            {
+-                var animals = await _dbContext.Animals
+-                    .Where(x =>
+-                        x.ShipmentId == shipmentRequest.ShipmentId &&
+-                        x.Status == AnimalStatus.Received)
+-                    .OrderBy(x => x.ReceivedAt)
+-                    .Take(shipmentRequest.AnimalsCount)
+-                    .ToListAsync();
+-
+-                foreach (var animal in animals)
+-                {
+-                    animal.Status = AnimalStatus.Slaughtered;
+-                }
+-
+-                // 8. Store how many animals came from each Shipment
+-                slaughter.SlaughterShipments.Add(new SlaughterShipment
+-                {
+-                    ShipmentId = shipmentRequest.ShipmentId,
+-                    AnimalsCount = shipmentRequest.AnimalsCount,
+-                    LiveWeight = shipmentRequest.LiveWeight
+-                });
+-            }
+-
+-            // 9. Create Carcasses
+-            var carcassLotNumbers = await _lotNumberService.GenerateManyAsync(
+-                                        LotType.Carcass,
+-                                        request.Carcasses.Count);
+-
+-            for (var i = 0; i < request.Carcasses.Count; i++)
+-            {
+-                var carcassRequest = request.Carcasses[i];
+-
+-                var carcassLot = new Lot
+-                {
+-                    Number = carcassLotNumbers[i],
+-                    CreatedAt = DateTime.UtcNow,
+-                    Type = LotType.Carcass
+-                };
+-
+-                carcassLot.ParentLots.Add(slaughterLot);
+-
+-                var carcass = new Carcass
+-                {
+-                    Slaughter = slaughter,
+-                    Lot = carcassLot,
+-                    Weight = carcassRequest.Weight,
+-                    OrgansWeight = carcassRequest.OrgansWeight,
+-                    HeadWeight = carcassRequest.HeadWeight,
+-                    LegsWeight = carcassRequest.LegsWeight,
+-                    JowlWeight = carcassRequest.JowlWeight,
+-                    CreatedAt = DateTime.UtcNow,
+-                    Status = CarcassStatus.Available
+-                };
+-
+-                slaughter.Carcasses.Add(carcass);
+-            }
+-
+-            _dbContext.Slaughters.Add(slaughter);
+-            await _dbContext.SaveChangesAsync();
+-            await transaction.CommitAsync();
+-
+-            return new SlaughterResponse
+-            {
+-                Id = slaughter.Id,
+-
+-                LotId = slaughterLot.Id,
+-                LotNumber = slaughterLot.Number,
+-
+-                SlaughterDate = slaughter.SlaughterDate,
+-
+-                Shipments = slaughter.SlaughterShipments
+-                    .Select(x => new SlaughterShipmentResponse
+-                    {
+-                        ShipmentId = x.ShipmentId,
+-                        ShipmentLotNumber = x.Shipment.Lot.Number,
+-                        AnimalsCount = x.AnimalsCount,
+-                        LiveWeight = x.LiveWeight
+-                    })
+-                    .ToList(),
+-
+-                Carcasses = slaughter.Carcasses
+-                    .Select(x => new CarcassResponse
+-                    {
+-                        Id = x.Id,
+-                        LotId = x.LotId,
+-                        LotNumber = x.Lot.Number,
+-                        Weight = x.Weight,
+-                        CreatedAt = x.CreatedAt,
+-                        Status = x.Status
+-                    })
+-                    .ToList()
+-            };
+-        }
+-
+-        public async Task<bool> DeleteAsync(Guid id)
+-        {
+-            await using var transaction =
+-                await _dbContext.Database.BeginTransactionAsync();
+-
+-            var slaughter = await _dbContext.Slaughters
+-                .Include(x => x.SlaughterShipments)
+-                .Include(x => x.Carcasses)
+-                    .ThenInclude(x => x.Lot)
+-                .Include(x => x.Lot)
+-                .FirstOrDefaultAsync(x => x.Id == id);
+-
+-            if (slaughter == null)
+-                return false;
+-
+-            // Restore animals to Received
+-            foreach (var slaughterShipment in slaughter.SlaughterShipments)
+-            {
+-                var animals = await _dbContext.Animals
+-                    .Where(x =>
+-                        x.ShipmentId == slaughterShipment.ShipmentId &&
+-                        x.Status == AnimalStatus.Slaughtered)
+-                    .OrderBy(x => x.ReceivedAt)
+-                    .Take(slaughterShipment.AnimalsCount)
+-                    .ToListAsync();
+-
+-                foreach (var animal in animals)
+-                {
+-                    animal.Status = AnimalStatus.Received;
+-                }
+-            }
+-
+-            // Delete SlaughterShipment records
+-            _dbContext.SlaughterShipments.RemoveRange(
+-                slaughter.SlaughterShipments);
+-
+-            // Delete carcasses
+-            _dbContext.Carcasses.RemoveRange(
+-                slaughter.Carcasses);
+-
+-            // Delete carcass lots
+-            foreach (var carcass in slaughter.Carcasses)
+-            {
+-                _dbContext.Lots.Remove(carcass.Lot);
+-            }
+-
+-            // Delete slaughter
+-            _dbContext.Slaughters.Remove(slaughter);
+-
+-            // Delete slaughter lot
+-            _dbContext.Lots.Remove(slaughter.Lot);
+-
+-            await _dbContext.SaveChangesAsync();
+-
+-            await transaction.CommitAsync();
+-
+-            return true;
+-        }
+-
+-        public async Task<IReadOnlyList<SlaughterResponse>> GetAllAsync()
+-        {
+-            return await _dbContext.Slaughters
+-                .AsNoTracking()
+-                .OrderByDescending(x => x.SlaughterDate)
+-                .Select(x => new SlaughterResponse
+-                {
+-                    Id = x.Id,
+-
+-                    LotId = x.LotId,
+-                    LotNumber = x.Lot.Number,
+-
+-                    SlaughterDate = x.SlaughterDate,
+-
+-                    Shipments = x.SlaughterShipments
+-                        .Select(s => new SlaughterShipmentResponse
+-                        {
+-                            ShipmentId = s.ShipmentId,
+-                            ShipmentLotNumber = s.Shipment.Lot.Number,
+-                            AnimalsCount = s.AnimalsCount,
+-                            LiveWeight = s.LiveWeight
+-                        })
+-                        .ToList(),
+-
+-                    Carcasses = x.Carcasses
+-                        .Select(c => new CarcassResponse
+-                        {
+-                            Id = c.Id,
+-                            LotId = c.LotId,
+-                            LotNumber = c.Lot.Number,
+-                            Weight = c.Weight,
+-                            CreatedAt = c.CreatedAt,
+-                            Status = c.Status
+-                        })
+-                        .ToList()
+-                })
+-                .ToListAsync();
+-        }
+-
+-        public async Task<SlaughterResponse?> GetByIdAsync(Guid id)
+-        {
+-            var slaughter = await _dbContext.Slaughters
+-                .AsNoTracking()
+-                .Include(x => x.Lot)
+-                .Include(x => x.SlaughterShipments)
+-                    .ThenInclude(x => x.Shipment)
+-                        .ThenInclude(x => x.Lot)
+-                .Include(x => x.Carcasses)
+-                    .ThenInclude(x => x.Lot)
+-                .FirstOrDefaultAsync(x => x.Id == id);
+-
+-            if (slaughter == null)
+-                return null;
+-
+-            return new SlaughterResponse
+-            {
+-                Id = slaughter.Id,
+-                LotId = slaughter.LotId,
+-                LotNumber = slaughter.Lot.Number,
+-                SlaughterDate = slaughter.SlaughterDate,
+-
+-                Shipments = slaughter.SlaughterShipments
+-                    .Select(x => new SlaughterShipmentResponse
+-                    {
+-                        ShipmentId = x.ShipmentId,
+-                        ShipmentLotNumber = x.Shipment.Lot.Number,
+-                        AnimalsCount = x.AnimalsCount,
+-                        LiveWeight = x.LiveWeight
+-                    })
+-                    .ToList(),
+-
+-                Carcasses = slaughter.Carcasses
+-                    .Select(x => new CarcassResponse
+-                    {
+-                        Id = x.Id,
+-                        LotId = x.LotId,
+-                        LotNumber = x.Lot.Number,
+-                        Weight = x.Weight,
+-                        CreatedAt = x.CreatedAt,
+-                        Status = x.Status
+-                    })
+-                    .ToList()
+-            };
+-        }
+-    }
+-}
++﻿using ERP.Application.Lots;
++using ERP.Application.Slaughters;
++using ERP.Application.Slaughters.DTOs;
++using ERP.Domain.ValueObjects.Animals.Enums;
++using ERP.Domain.ValueObjects.Lots.Enums;
++using ERP.Domain.ValueObjects.Slaughter;
++using ERP.Infrastructure.Persistence;
++using ERP.Infrastructure.Persistence.Entities;
++using Microsoft.EntityFrameworkCore;
++
++namespace ERP.Infrastructure.Services
++{
++    public class SlaughterService : ISlaughterService
++    {
++        private readonly AppDbContext _dbContext;
++        private readonly ILotNumberService _lotNumberService;
++
++        public SlaughterService(AppDbContext dbContext, ILotNumberService lotNumberService)
++        {
++            _dbContext = dbContext;
++            _lotNumberService = lotNumberService;
++        }
++
++        public async Task<SlaughterResponse> CreateAsync(CreateSlaughterRequest request)
++        {
++            await using var transaction =
++                await _dbContext.Database.BeginTransactionAsync();
++
++            var shipmentIds = request.Shipments
++                .Select(x => x.ShipmentId)
++                .Distinct()
++                .ToList();
++
++            var shipments = await _dbContext.Shipments
++                .Include(x => x.Lot)
++                .Where(x => shipmentIds.Contains(x.Id))
++                .ToListAsync();
++
++            if (shipments.Count != shipmentIds.Count)
++            {
++                var foundIds = shipments
++                    .Select(x => x.Id)
++                    .ToHashSet();
++
++                var missingIds = shipmentIds
++                    .Where(x => !foundIds.Contains(x))
++                    .ToList();
++
++                throw new InvalidOperationException(
++                    $"The following shipments were not found: " +
++                    $"{string.Join(", ", missingIds)}");
++            }
++
++            // 3. Validate available animals
++            foreach (var shipmentRequest in request.Shipments)
++            {
++                var availableAnimalsCount =
++                    await _dbContext.Animals
++                        .CountAsync(x =>
++                            x.ShipmentId == shipmentRequest.ShipmentId &&
++                            x.Status == AnimalStatus.Received);
++
++                if (shipmentRequest.AnimalsCount > availableAnimalsCount)
++                {
++                    var shipment = shipments.First(
++                        x => x.Id == shipmentRequest.ShipmentId);
++
++                    throw new InvalidOperationException(
++                        $"Shipment '{shipment.Lot.Number}' has only " +
++                        $"{availableAnimalsCount} animals available for slaughter.");
++                }
++            }
++
++            // 4. Create Slaughter Lot
++            var slaughterLotNumber =
++                await _lotNumberService.GenerateAsync(
++                    LotType.Slaughter);
++
++            var slaughterLot = new Lot
++            {
++                Number = slaughterLotNumber,
++                CreatedAt = DateTime.UtcNow,
++                Type = LotType.Slaughter
++            };
++
++            // 5. Add source Shipment Lots as Parent Lots
++            foreach (var shipment in shipments)
++            {
++                slaughterLot.ParentLots.Add(shipment.Lot);
++            }
++
++            // 6. Create Slaughter
++            var slaughter = new Slaughter
++            {
++                Lot = slaughterLot,
++                SlaughterDate = request.SlaughterDate
++            };
++
++            // 7. Select animals and mark them as Slaughtered
++            foreach (var shipmentRequest in request.Shipments)
++            {
++                var animals = await _dbContext.Animals
++                    .Where(x =>
++                        x.ShipmentId == shipmentRequest.ShipmentId &&
++                        x.Status == AnimalStatus.Received)
++                    .OrderBy(x => x.ReceivedAt)
++                    .Take(shipmentRequest.AnimalsCount)
++                    .ToListAsync();
++
++                foreach (var animal in animals)
++                {
++                    animal.Status = AnimalStatus.Slaughtered;
++                }
++
++                // 8. Store how many animals came from each Shipment
++                slaughter.SlaughterShipments.Add(new SlaughterShipment
++                {
++                    ShipmentId = shipmentRequest.ShipmentId,
++                    AnimalsCount = shipmentRequest.AnimalsCount,
++                    LiveWeight = shipmentRequest.LiveWeight
++                });
++            }
++
++            // 9. Create Carcasses
++            var carcassLotNumbers = await _lotNumberService.GenerateManyAsync(
++                                        LotType.Carcass,
++                                        request.Carcasses.Count);
++
++            for (var i = 0; i < request.Carcasses.Count; i++)
++            {
++                var carcassRequest = request.Carcasses[i];
++
++                var carcassLot = new Lot
++                {
++                    Number = carcassLotNumbers[i],
++                    CreatedAt = DateTime.UtcNow,
++                    Type = LotType.Carcass
++                };
++
++                carcassLot.ParentLots.Add(slaughterLot);
++
++                var carcass = new Carcass
++                {
++                    Slaughter = slaughter,
++                    Lot = carcassLot,
++                    Price = carcassRequest.Price,
++                    Weight = carcassRequest.Weight,
++                    OrgansWeight = carcassRequest.OrgansWeight,
++                    HeadWeight = carcassRequest.HeadWeight,
++                    LegsWeight = carcassRequest.LegsWeight,
++                    JowlWeight = carcassRequest.JowlWeight,
++                    CreatedAt = DateTime.UtcNow,
++                    Status = CarcassStatus.Available
++                };
++
++                slaughter.Carcasses.Add(carcass);
++            }
++
++            _dbContext.Slaughters.Add(slaughter);
++            await _dbContext.SaveChangesAsync();
++            await transaction.CommitAsync();
++
++            return new SlaughterResponse
++            {
++                Id = slaughter.Id,
++
++                LotId = slaughterLot.Id,
++                LotNumber = slaughterLot.Number,
++
++                SlaughterDate = slaughter.SlaughterDate,
++
++                Shipments = slaughter.SlaughterShipments
++                    .Select(x => new SlaughterShipmentResponse
++                    {
++                        ShipmentId = x.ShipmentId,
++                        ShipmentLotNumber = x.Shipment.Lot.Number,
++                        AnimalsCount = x.AnimalsCount,
++                        LiveWeight = x.LiveWeight
++                    })
++                    .ToList(),
++
++                Carcasses = slaughter.Carcasses
++                    .Select(x => new CarcassResponse
++                    {
++                        Id = x.Id,
++                        LotId = x.LotId,
++                        LotNumber = x.Lot.Number,
++                        Price = x.Price,
++                        Weight = x.Weight,
++                        CreatedAt = x.CreatedAt,
++                        Status = x.Status
++                    })
++                    .ToList()
++            };
++        }
++
++        public async Task<bool> DeleteAsync(Guid id)
++        {
++            await using var transaction =
++                await _dbContext.Database.BeginTransactionAsync();
++
++            var slaughter = await _dbContext.Slaughters
++                .Include(x => x.SlaughterShipments)
++                .Include(x => x.Carcasses)
++                    .ThenInclude(x => x.Lot)
++                .Include(x => x.Lot)
++                .FirstOrDefaultAsync(x => x.Id == id);
++
++            if (slaughter == null)
++                return false;
++
++            // Restore animals to Received
++            foreach (var slaughterShipment in slaughter.SlaughterShipments)
++            {
++                var animals = await _dbContext.Animals
++                    .Where(x =>
++                        x.ShipmentId == slaughterShipment.ShipmentId &&
++                        x.Status == AnimalStatus.Slaughtered)
++                    .OrderBy(x => x.ReceivedAt)
++                    .Take(slaughterShipment.AnimalsCount)
++                    .ToListAsync();
++
++                foreach (var animal in animals)
++                {
++                    animal.Status = AnimalStatus.Received;
++                }
++            }
++
++            // Delete SlaughterShipment records
++            _dbContext.SlaughterShipments.RemoveRange(
++                slaughter.SlaughterShipments);
++
++            // Delete carcasses
++            _dbContext.Carcasses.RemoveRange(
++                slaughter.Carcasses);
++
++            // Delete carcass lots
++            foreach (var carcass in slaughter.Carcasses)
++            {
++                _dbContext.Lots.Remove(carcass.Lot);
++            }
++
++            // Delete slaughter
++            _dbContext.Slaughters.Remove(slaughter);
++
++            // Delete slaughter lot
++            _dbContext.Lots.Remove(slaughter.Lot);
++
++            await _dbContext.SaveChangesAsync();
++
++            await transaction.CommitAsync();
++
++            return true;
++        }
++
++        public async Task<IReadOnlyList<SlaughterResponse>> GetAllAsync()
++        {
++            return await _dbContext.Slaughters
++                .AsNoTracking()
++                .OrderByDescending(x => x.SlaughterDate)
++                .Select(x => new SlaughterResponse
++                {
++                    Id = x.Id,
++
++                    LotId = x.LotId,
++                    LotNumber = x.Lot.Number,
++
++                    SlaughterDate = x.SlaughterDate,
++
++                    Shipments = x.SlaughterShipments
++                        .Select(s => new SlaughterShipmentResponse
++                        {
++                            ShipmentId = s.ShipmentId,
++                            ShipmentLotNumber = s.Shipment.Lot.Number,
++                            AnimalsCount = s.AnimalsCount,
++                            LiveWeight = s.LiveWeight
++                        })
++                        .ToList(),
++
++                    Carcasses = x.Carcasses
++                        .Select(c => new CarcassResponse
++                        {
++                            Id = c.Id,
++                            LotId = c.LotId,
++                            LotNumber = c.Lot.Number,
++                            Price = c.Price,
++                            Weight = c.Weight,
++                            CreatedAt = c.CreatedAt,
++                            Status = c.Status
++                        })
++                        .ToList()
++                })
++                .ToListAsync();
++        }
++
++        public async Task<SlaughterResponse?> GetByIdAsync(Guid id)
++        {
++            var slaughter = await _dbContext.Slaughters
++                .AsNoTracking()
++                .Include(x => x.Lot)
++                .Include(x => x.SlaughterShipments)
++                    .ThenInclude(x => x.Shipment)
++                        .ThenInclude(x => x.Lot)
++                .Include(x => x.Carcasses)
++                    .ThenInclude(x => x.Lot)
++                .FirstOrDefaultAsync(x => x.Id == id);
++
++            if (slaughter == null)
++                return null;
++
++            return new SlaughterResponse
++            {
++                Id = slaughter.Id,
++                LotId = slaughter.LotId,
++                LotNumber = slaughter.Lot.Number,
++                SlaughterDate = slaughter.SlaughterDate,
++
++                Shipments = slaughter.SlaughterShipments
++                    .Select(x => new SlaughterShipmentResponse
++                    {
++                        ShipmentId = x.ShipmentId,
++                        ShipmentLotNumber = x.Shipment.Lot.Number,
++                        AnimalsCount = x.AnimalsCount,
++                        LiveWeight = x.LiveWeight
++                    })
++                    .ToList(),
++
++                Carcasses = slaughter.Carcasses
++                    .Select(x => new CarcassResponse
++                    {
++                        Id = x.Id,
++                        LotId = x.LotId,
++                        LotNumber = x.Lot.Number,
++                        Price = x.Price,
++                        Weight = x.Weight,
++                        CreatedAt = x.CreatedAt,
++                        Status = x.Status
++                    })
++                    .ToList()
++            };
++        }
++    }
++}

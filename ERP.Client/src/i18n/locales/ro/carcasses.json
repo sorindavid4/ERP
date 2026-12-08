@@ -1,0 +1,40 @@
+{
+  "page": {
+    "title": "Carcase",
+    "subtitle": "Consultă carcasele, proveniența și disponibilul lor.",
+    "empty": "Nu există carcase pentru filtrele selectate.",
+    "editHint": "Doar carcasele disponibile și neutilizate pot fi actualizate sau șterse. Operațiunile dependente pot împiedica modificarea."
+  },
+  "fields": {
+    "lotNumber": "Lot carcasă",
+    "slaughterLotNumber": "Lot tăiere",
+    "slaughterDate": "Data tăierii",
+    "createdAt": "Data înregistrării",
+    "status": "Status",
+    "price": "Preț per carcasă (RON)",
+    "weight": "Greutate carcasă (kg)",
+    "headWeight": "Greutate cap (kg)",
+    "legsWeight": "Greutate picioare (kg)",
+    "jowlWeight": "Greutate gușă (kg)",
+    "organsWeight": "Greutate organe (kg)",
+    "consumedWeight": "Greutate consumată (kg)",
+    "availableWeight": "Greutate disponibilă (kg)",
+    "cuttingLotNumber": "Lot tranșare",
+    "cuttingDate": "Data tranșării"
+  },
+  "status": { "1": "Disponibilă", "2": "Parțial tranșată", "3": "Tranșată", "4": "Vândută", "5": "Casată" },
+  "filters": { "all": "Toate" },
+  "actions": { "cut": "Tranșează", "title": "Acțiuni", "details": "Detalii", "search": "Caută", "retry": "Reîncearcă", "supplier": "Vezi furnizorul", "slaughterReport": "Vezi raportul de tăiere" },
+  "details": {
+    "title": "Detalii carcasă",
+    "origins": "Proveniență",
+    "originsHint": "Recepțiile aparțin tăierii din care provine carcasa; nu există o alocare exactă pe carcasă.",
+    "noOrigins": "Nu există recepții asociate.",
+    "consumptions": "Consumuri în tranșări",
+    "noConsumptions": "Carcasa nu a fost utilizată în tranșări."
+  },
+  "edit": { "title": "Actualizează carcasa" },
+  "delete": { "title": "Ștergi carcasa?", "description": "Carcasa din lotul {{lot}} va fi ștearsă definitiv." },
+  "validation": { "required": "Completează câmpul.", "weight": "Introdu o greutate pozitivă, cu maximum 2 zecimale.", "nonnegative": "Introdu o valoare mai mare sau egală cu zero, cu maximum 2 zecimale." },
+  "messages": { "updated": "Carcasa a fost actualizată.", "deleted": "Carcasa a fost ștearsă.", "failed": "Operațiunea nu a putut fi finalizată.", "loadFailed": "Nu s-au putut încărca datele carcaselor." }
+}

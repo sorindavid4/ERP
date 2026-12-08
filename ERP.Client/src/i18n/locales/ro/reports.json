@@ -1,0 +1,94 @@
+{
+  "title": "Rapoarte de sacrificare",
+  "subtitle": "Analiza greutăților, randamentului și costurilor materiei prime",
+  "filters": {
+    "title": "Filtre",
+    "period": "Perioada",
+    "startDate": "Data de început",
+    "endDate": "Data de sfârșit",
+    "supplier": "Furnizor",
+    "allSuppliers": "Toți furnizorii",
+    "apply": "Aplică filtrele",
+    "reset": "Resetează"
+  },
+  "errors": {
+    "loadFailed": "Nu s-au putut încărca rapoartele.",
+    "loadFailedDescription": "Verifică API-ul și conexiunea, apoi încearcă din nou.",
+    "retry": "Reîncearcă"
+  },
+  "summary": {
+    "slaughters": "Sacrificări",
+    "animals": "Animale sacrificate",
+    "liveWeight": "Greutate vie",
+    "carcassWeight": "Greutate carcase",
+    "totalCost": "Cost total",
+    "carcassYield": "Randament carcasă"
+  },
+  "history": {
+    "carcassPrice": "Preț carcasă",
+    "title": "Istoric sacrificări",
+    "slaughterDate": "Data sacrificării",
+    "animals": "Animale",
+    "carcasses": "Carcase",
+    "liveWeight": "Greutate vie",
+    "carcassWeight": "Greutate carcase",
+    "carcassYield": "Randament carcasă",
+    "totalRecovery": "Randament total",
+    "rawMaterialCost": "Cost materie primă",
+    "totalCost": "Cost total",
+    "actions": "Acțiuni",
+    "details": "Detalii",
+    "totalCount": "{{count}} sacrificări",
+    "empty": "Nu există sacrificări pentru filtrele selectate."
+  },
+  "details": {
+    "carcassPrice": "Preț carcasă",
+    "title": "Detalii sacrificare",
+    "empty": "Selectează o sacrificare pentru a vedea detaliile.",
+    "generalInformation": "Informații generale",
+    "slaughterDate": "Data sacrificării",
+    "animals": "Animale",
+    "carcasses": "Carcase",
+    "liveWeight": "Greutate vie",
+    "rawMaterialCost": "Cost materie primă",
+    "dsvCost": "Cost DSV",
+    "salariesCost": "Cost salarii",
+    "totalCost": "Cost total",
+    "averageCostPerLiveKg": "Cost mediu/kg viu",
+    "averageCostPerCarcassKg": "Cost mediu/kg carcasă",
+    "weightsAndYield": "Greutăți și randament",
+    "costsByShipment": "Costuri pe transport",
+    "createCutting": "Înregistrează tranșare"
+  },
+  "costs": {
+    "title": "Costuri materie primă",
+    "supplier": "Furnizor",
+    "animals": "Număr animale",
+    "allocatedLiveWeight": "Greutate vie alocată",
+    "liveWeight": "Greutate vie",
+    "purchasePricePerKg": "Preț achiziție/kg",
+    "rawMaterialCost": "Cost animale",
+    "totalCost": "Cost total",
+    "averageCostPerLiveKg": "Cost mediu/kg viu",
+    "total": "Total"
+  },
+  "weights": {
+    "title": "Structura greutății",
+    "liveWeightTotal": "Greutate vie totală",
+    "totalRecoveredWeight": "Greutate recuperată",
+    "carcass": "Carcase",
+    "head": "Cap",
+    "legs": "Picioare",
+    "jowl": "Gușă",
+    "organs": "Organe",
+    "unaccounted": "Diferență neexplicată",
+    "category": "Categorie",
+    "weight": "Greutate",
+    "percentageOfLiveWeight": "% din greutatea vie",
+    "carcassYield": "Randament carcasă",
+    "totalRecoveryYield": "Randament total recuperat"
+  },
+  "units": {
+    "kg": "kg"
+  }
+}

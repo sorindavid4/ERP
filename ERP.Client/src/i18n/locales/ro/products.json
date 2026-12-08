@@ -1,0 +1,84 @@
+{
+  "page": {
+    "title": "Produse",
+    "subtitle": "Gestionează produsele și unitățile de măsură",
+    "addProduct": "Adaugă produs",
+    "searchPlaceholder": "Caută după cod, denumire sau descriere...",
+    "statusFilter": {
+      "active": "Produse active",
+      "inactive": "Produse inactive",
+      "all": "Toate produsele"
+    },
+    "loadError": "Nu s-au putut încărca produsele. Reîncearcă."
+  },
+  "table": {
+    "price": "Preț",
+    "code": "Cod",
+    "name": "Denumire",
+    "description": "Descriere",
+    "unitOfMeasure": "Unitate de măsură",
+    "status": "Status",
+    "actions": "Acțiuni",
+    "active": "Activ",
+    "inactive": "Inactiv",
+    "unknownUnit": "Necunoscută",
+    "empty": "Nu există produse pentru criteriile selectate.",
+    "total": "{{total}} produse",
+    "edit": "Editează produsul",
+    "deactivate": "Dezactivează produsul",
+    "activate": "Activează produsul",
+    "editLabel": "Editează produsul: {{name}}",
+    "deactivateLabel": "Dezactivează produsul: {{name}}",
+    "activateLabel": "Activează produsul: {{name}}"
+  },
+  "form": {
+    "price": "Preț (RON)",
+    "priceRequired": "Introdu prețul produsului.",
+    "priceMin": "Prețul trebuie să fie mai mare sau egal cu 0.",
+    "createTitle": "Adaugă produs",
+    "editTitle": "Editează produsul",
+    "code": "Cod produs",
+    "name": "Denumire",
+    "description": "Descriere",
+    "unitOfMeasure": "Unitate de măsură",
+    "codePlaceholder": "Ex.: PULPA-PORC",
+    "namePlaceholder": "Ex.: Pulpă de porc",
+    "descriptionPlaceholder": "Descriere opțională",
+    "unitPlaceholder": "Selectează unitatea",
+    "create": "Creează",
+    "save": "Salvează",
+    "cancel": "Anulează",
+    "codeRequired": "Introdu codul produsului.",
+    "codeMaxLength": "Codul poate avea maximum 50 de caractere.",
+    "codeWhitespace": "Codul nu poate conține doar spații.",
+    "nameRequired": "Introdu denumirea produsului.",
+    "nameMaxLength": "Denumirea poate avea maximum 200 de caractere.",
+    "nameWhitespace": "Denumirea nu poate conține doar spații.",
+    "descriptionMaxLength": "Descrierea poate avea maximum 1000 de caractere.",
+    "unitRequired": "Selectează unitatea de măsură."
+  },
+  "units": {
+    "piece": "Bucată",
+    "kilogram": "Kilogram",
+    "gram": "Gram",
+    "liter": "Litru"
+  },
+  "deactivation": {
+    "title": "Dezactivează produsul",
+    "description": "Dorești să dezactivezi produsul „{{name}}”?",
+    "confirm": "Dezactivează",
+    "cancel": "Anulează"
+  },
+  "activation": {
+    "title": "Activează produsul",
+    "description": "Dorești să activezi produsul „{{name}}”?",
+    "confirm": "Activează",
+    "cancel": "Anulează"
+  },
+  "messages": {
+    "created": "Produsul a fost creat.",
+    "updated": "Produsul a fost actualizat.",
+    "deactivated": "Produsul a fost dezactivat.",
+    "genericError": "A apărut o eroare. Încearcă din nou."
+  }
+}
