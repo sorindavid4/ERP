@@ -63,7 +63,7 @@ Open **https://localhost:8443**. Migrations run automatically on startup (`Datab
 
 ### Create the first administrator
 
-The endpoint needs a CSRF token and the `ADMIN_SETUP_SECRET` from `.env`:
+The endpoint needs a CSRF token and the `ADMIN_SETUP_SECRET` from `.env`. The secret must be at least 32 characters; with a shorter or missing secret the endpoint is disabled and returns 404.
 
 ```powershell
 $base = "https://localhost:8443"
@@ -111,7 +111,7 @@ npm test                              # frontend: API definitions, utilities, i1
 | Key | Purpose |
 |---|---|
 | `ConnectionStrings:DefaultConnection` | SQL Server connection string |
-| `AdminSetup:Secret` | One-time secret for `POST /api/setup/admin` (header `X-Admin-Setup-Secret`) |
+| `AdminSetup:Secret` | One-time secret (32+ characters) for `POST /api/setup/admin` (header `X-Admin-Setup-Secret`) |
 | `Email:SmtpHost`, `SmtpPort`, `From`, `Username`, `Password` | SMTP settings, needed only to send admin invitations |
 | `AdminInvitations:FrontendUrl` | Public URL used in invitation links |
 | `Database:MigrateOnStartup` | Apply EF Core migrations at startup (used by docker-compose) |
