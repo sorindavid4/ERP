@@ -1,0 +1,68 @@
+{
+  "page": {
+    "title": "Înregistrare tranșare",
+    "subtitle": "Selectează carcasele consumate și produsele obținute."
+  },
+  "fields": {
+    "date": "Data tranșării",
+    "notes": "Observații",
+    "carcass": "Carcasă",
+    "product": "Produs",
+    "consumed": "Greutate consumată (kg)",
+    "quantityKg": "Cantitate (kg)",
+    "pieces": "Număr de bucăți",
+    "weight": "Greutate totală (kg)"
+  },
+  "carcasses": {
+    "title": "Carcase",
+    "add": "Adaugă carcasă",
+    "option": "{{lot}} · {{date}} · Carcasă {{id}}",
+    "weights": "Inițială: {{initial}} kg · Disponibilă: {{available}} kg",
+    "empty": "Nu există carcase disponibile pentru tranșare.",
+    "available": "Greutate disponibilă"
+  },
+  "outputs": {
+    "title": "Produse obținute",
+    "empty": "Nu există produse active disponibile.",
+    "kg": "kg",
+    "piece": "buc.",
+    "hint": "Completează doar produsele obținute. Produsele cu câmpuri goale sau zero nu vor fi salvate."
+  },
+  "actions": {
+    "remove": "Elimină",
+    "save": "Salvează tranșarea",
+    "retry": "Reîncearcă"
+  },
+  "summary": {
+    "title": "Sumar",
+    "consumed": "Greutate consumată",
+    "obtained": "Greutate obținută",
+    "difference": "Diferență",
+    "kg": "{{value}} kg",
+    "noOutputs": "Niciun produs completat încă."
+  },
+  "validation": {
+    "required": "Completează câmpul.",
+    "positive": "Introdu o valoare pozitivă, cu maximum 3 zecimale.",
+    "integer": "Introdu un număr întreg pozitiv de bucăți.",
+    "carcasses": "Selectează cel puțin o carcasă.",
+    "outputs": "Completează cantitatea pentru cel puțin un produs.",
+    "duplicate": "Aceeași înregistrare nu poate fi selectată de două ori.",
+    "available": "Greutatea nu poate depăși disponibilul de {{weight}} kg.",
+    "unavailable": "Carcasa nu mai este disponibilă. Actualizează selecția.",
+    "inactive": "Selectează un produs activ.",
+    "balance": "Greutatea obținută nu poate depăși greutatea consumată.",
+    "notes": "Observațiile pot avea maximum 2000 de caractere.",
+    "slaughterUnavailable": "Nu există carcase disponibile pentru tranșare din această tăiere."
+  },
+  "confirm": {
+    "title": "Confirmi înregistrarea tranșării?",
+    "description": "Consum: {{consumed}} kg · Produse: {{obtained}} kg · Diferență: {{difference}} kg",
+    "save": "Confirmă și salvează"
+  },
+  "messages": {
+    "created": "Tranșarea a fost înregistrată. Identificator: {{id}}",
+    "failed": "Tranșarea nu a putut fi salvată.",
+    "loadFailed": "Datele pentru tranșare nu au putut fi încărcate."
+  }
+}

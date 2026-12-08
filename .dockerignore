@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/.vs/
+.git/
+.tmp/
+ERP.Client/dist/
+ERP/ERP.Api/wwwroot/
+**/appsettings.Production.json
+**/.env

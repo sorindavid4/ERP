@@ -1,0 +1,68 @@
+{
+  "dashboard": {
+    "title": "Panou de control",
+    "subtitle": "Acces rapid la operațiunile și rapoartele companiei.",
+    "openModule": "Deschide modulul"
+  },
+  "actions": {
+    "edit": "Editează",
+    "delete": "Șterge",
+    "back": "Înapoi",
+    "cancel": "Anulează",
+    "create": "Creează",
+    "save": "Salvează",
+    "logout": "Deconectare"
+  },
+  "errors": {
+    "title": "Eroare",
+    "csrfToken": "Nu s-a putut verifica sesiunea. Reîncearcă.",
+    "csrfRequest": "Verificarea sesiunii a eșuat. Reîncearcă."
+  },
+  "app": {
+    "name": "ERP"
+  },
+  "navigation": {
+    "carcasses": "Carcase",
+    "createCutting": "Înregistrare tranșare",
+    "openMenu": "Deschide meniul de navigare",
+    "login": "Autentificare",
+    "dashboard": "Panou de control",
+    "suppliers": "Furnizori",
+    "addSupplier": "Adaugă furnizor",
+    "supplierDetails": "Detalii furnizor",
+    "shipments": "Recepții",
+    "addShipment": "Adaugă recepție",
+    "createSlaughter": "Înregistrare tăiere",
+    "slaughterReports": "Rapoarte de tăiere",
+    "products": "Produse",
+    "admins": "Administratori"
+  },
+  "inputs": {
+    "phonePlaceholder": "Introdu numărul de telefon"
+  },
+  "adminInvitations": {
+    "superAdminOnly": "Acces rezervat Super Adminului",
+    "title": "Administratori",
+    "inviteTitle": "Invită un administrator",
+    "inviteDescription": "Invitația este valabilă 24 de ore. Destinatarul își setează propria parolă. Retrimiterea invalidează linkul anterior.",
+    "inviteError": "Invitația nu a putut fi trimisă.",
+    "email": "E-mail",
+    "emailInvalid": "Introdu o adresă de e-mail validă.",
+    "sendInvitation": "Trimite invitația",
+    "listError": "Lista administratorilor nu a putut fi încărcată.",
+    "superAdmin": "Super Admin",
+    "admin": "Admin",
+    "activateTitle": "Activează contul de administrator",
+    "login": "Autentificare",
+    "incompleteLink": "Link de invitație incomplet.",
+    "passwordRequirements": "Parola trebuie să aibă cel puțin 12 caractere, litere mari și mici, o cifră și un simbol.",
+    "activationError": "Contul nu a putut fi activat.",
+    "password": "Parolă",
+    "passwordLength": "Folosește între 12 și 128 de caractere.",
+    "confirmPassword": "Confirmă parola",
+    "confirmationRequired": "Confirmă parola.",
+    "passwordMismatch": "Parolele nu coincid.",
+    "activate": "Activează contul",
+    "role": "Rol"
+  }
+}

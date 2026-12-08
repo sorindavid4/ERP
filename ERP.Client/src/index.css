@@ -1,0 +1,51 @@
+* { box-sizing: border-box; }
+
+:root {
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  color: #233247;
+  background: #f3f6fa;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body { margin: 0; min-width: 320px; }
+button, input, textarea { font: inherit; }
+.app-layout { min-height: 100vh; }
+.app-main { min-width: 0; }
+.app-header { position: sticky; top: 0; z-index: 10; }
+.app-content { width: 100%; max-width: 1600px; margin: 0 auto; padding: 32px; }
+.page-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+.page-header h2.ant-typography { margin: 0 0 6px; font-weight: 650; letter-spacing: -0.5px; }
+.page-header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.page-loading { min-height: 50vh; display: grid; place-items: center; }
+.shipments-grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 24px; align-items: start; }
+.shipments-grid > * { min-width: 0; }
+.shipment-list-item { display: block; width: 100%; text-align: left; padding: 14px 16px; margin: 8px 0; border: 1px solid #e6ebf2; border-radius: 8px; background: #fff; cursor: pointer; transition: background 150ms, border-color 150ms; }
+.shipment-list-item:hover { background: #f5f8fc; border-color: #91aec4; }
+.shipment-list-item[aria-pressed="true"] { border-color: #245b82; background: #edf4fa; }
+.shipment-list-item:focus-visible { outline: 2px solid #245b82; outline-offset: 2px; }
+.ant-table-cell { font-variant-numeric: tabular-nums; }
+.ant-card { box-shadow: 0 2px 8px rgb(35 50 71 / 3%); }
+.ant-statistic-content { font-variant-numeric: tabular-nums; }
+.carcass-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.carcass-fields > :first-child { grid-column: 1 / -1; }
+.dashboard-module-link { display: block; height: 100%; color: inherit; text-decoration: none; border-radius: 8px; }
+.dashboard-module-link:focus-visible { outline: 2px solid #245b82; outline-offset: 3px; }
+.dashboard-module { height: 100%; }
+.dashboard-module-icon { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 10px; background: #edf4fa; color: #245b82; font-size: 23px; }
+.dashboard-module-action { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 24px; color: #245b82; }
+
+@media (max-width: 1000px) {
+  .shipments-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .app-content { padding: 16px; }
+  .app-header { padding-inline: 16px !important; }
+  .page-header { align-items: flex-start; }
+  .page-header h2.ant-typography { font-size: 26px; }
+  .carcass-fields { grid-template-columns: minmax(0, 1fr); }
+  .ant-card .ant-card-body { padding: 16px; }
+  .ant-descriptions { overflow-x: auto; }
+}

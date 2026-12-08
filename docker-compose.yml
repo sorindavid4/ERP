@@ -1,0 +1,42 @@
+# Local demo: SQL Server + API (which also serves the React client).
+# Usage: see README (create .env and an HTTPS dev certificate in ./.certs), then
+#   docker compose up --build   and open https://localhost:8443
+# HTTPS is required: auth and CSRF cookies are Secure-only.
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD:?Set SA_PASSWORD in .env}
+    ports:
+      - "14333:1433"   # host 14333 avoids clashing with a local SQL Server
+    volumes:
+      - sqldata:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Server=db;Database=Erp;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True;"
+      Database__MigrateOnStartup: "true"
+      AdminSetup__Secret: ${ADMIN_SETUP_SECRET:?Set ADMIN_SETUP_SECRET in .env}
+      AdminInvitations__FrontendUrl: https://localhost:8443
+      ASPNETCORE_URLS: https://+:8443
+      Kestrel__Certificates__Default__Path: /https/erp.pfx
+      Kestrel__Certificates__Default__Password: ${CERT_PASSWORD:?Set CERT_PASSWORD in .env}
+    volumes:
+      - ./.certs:/https:ro
+    ports:
+      - "8443:8443"
+
+volumes:
+  sqldata:

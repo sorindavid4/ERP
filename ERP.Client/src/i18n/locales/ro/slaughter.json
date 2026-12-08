@@ -1,0 +1,108 @@
+{
+  "page": {
+    "title": "Înregistrare tăiere",
+    "subtitle": "Selectează animalele, înregistrează carcasele și verifică datele înainte de salvare."
+  },
+  "messages": {
+    "created": "Tăierea a fost înregistrată cu succes.",
+    "createFailed": "Nu s-a putut înregistra tăierea.",
+    "shipmentsLoadFailed": "Nu am putut încărca recepțiile.",
+    "retry": "Reîncarcă pagina și încearcă din nou."
+  },
+  "actions": {
+    "next": "Continuă",
+    "confirm": "Confirmă tăierea"
+  },
+  "shipments": {
+    "title": "Datele operațiunii",
+    "heading": "Recepții de intrare",
+    "description": "Poți selecta mai multe recepții pentru aceeași operațiune.",
+    "add": "Adaugă recepție",
+    "remove": "Elimină recepția",
+    "selectLabel": "Recepție / Lot de intrare",
+    "placeholder": "Selectează recepția",
+    "fallback": "Recepție",
+    "cardTitle": "Recepție {{number}}",
+    "option_one": "{{lotNumber}} — {{supplierName}} ({{count}} animal disponibil)",
+    "option_few": "{{lotNumber}} — {{supplierName}} ({{count}} animale disponibile)",
+    "option_other": "{{lotNumber}} — {{supplierName}} ({{count}} de animale disponibile)",
+    "summary": "{{supplierName}} · {{lotNumber}}",
+    "availableAnimals": "Animale disponibile pentru tăiere: {{count}}"
+  },
+  "fields": {
+    "slaughterDate": "Data tăierii",
+    "animalsCount": "Număr animale",
+    "liveWeightKg": "Greutate vie totală (kg)",
+    "totalCarcassWeight": "Greutate totală carcase",
+    "shipmentsCount": "Număr recepții",
+    "totalLiveWeight": "Greutate vie totală",
+    "carcassesCount": "Număr carcase",
+    "animals": "Animale",
+    "liveWeight": "Greutate vie",
+    "dsvCost": "Cost DSV (RON)",
+    "salariesCost": "Cost salarii (RON)"
+  },
+  "validation": {
+    "priceRequired": "Introdu prețul carcasei.",
+    "price": "Introdu un preț mai mare sau egal cu zero, cu maximum 2 zecimale.",
+    "dateRequired": "Selectează data tăierii.",
+    "dsvCostRequired": "Introdu costul DSV.",
+    "salariesCostRequired": "Introdu costul salariilor.",
+    "costMin": "Costul nu poate fi negativ.",
+    "shipmentsRequired": "Adaugă cel puțin o recepție.",
+    "uniqueShipments": "O recepție poate fi adăugată o singură dată.",
+    "shipmentRequired": "Selectează o recepție.",
+    "animalsRequired": "Introdu numărul de animale.",
+    "animalsRange": "Numărul trebuie să fie pozitiv și să nu depășească animalele disponibile.",
+    "animalsInteger": "Numărul de animale trebuie să fie întreg.",
+    "liveWeightRequired": "Introdu greutatea vie.",
+    "weightPositive": "Greutatea trebuie să fie mai mare decât 0.",
+    "carcassesRequired": "Adaugă cel puțin o carcasă.",
+    "carcassWeightRequired": "Introdu greutatea carcasei.",
+    "headWeightRequired": "Introdu greutatea capului.",
+    "legsWeightRequired": "Introdu greutatea picioarelor.",
+    "jowlWeightRequired": "Introdu greutatea gușii.",
+    "organsWeightRequired": "Introdu greutatea organelor."
+  },
+  "placeholders": {
+    "animalsCount": "Ex. 50",
+    "liveWeight": "Ex. 5250",
+    "carcassWeight": "Ex. 85,50"
+  },
+  "carcasses": {
+    "title": "Carcase rezultate",
+    "description": "Introdu greutatea fiecărei carcase.",
+    "remove": "Elimină carcasa",
+    "add": "Adaugă carcasă",
+    "cardTitle": "Carcasă {{number}}",
+    "count_one": "{{count}} carcasă",
+    "count_few": "{{count}} carcase",
+    "count_other": "{{count}} de carcase"
+  },
+  "review": {
+    "title": "Verifică datele tăierii",
+    "shipments": "Recepții selectate",
+    "carcasses": "Carcase",
+    "warning": "Verifică datele înainte de confirmare.",
+    "warningDescription": "După salvare, animalele selectate vor fi marcate ca tăiate."
+  },
+  "units": {
+    "kg": "kg"
+  },
+  "carcassFields": {
+    "price": "Preț per kg carcasă (RON)",
+    "weight": "Greutate carcasă (kg)",
+    "headWeight": "Greutate cap (kg)",
+    "legsWeight": "Greutate picioare (kg)",
+    "jowlWeight": "Greutate gușă (kg)",
+    "organsWeight": "Greutate organe (kg)"
+  },
+  "steps": {
+    "animals": "Animale",
+    "carcasses": "Carcase",
+    "review": "Verificare"
+  },
+  "summary": {
+    "enteredCarcasses": "Carcase completate"
+  }
+}

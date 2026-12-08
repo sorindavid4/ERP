@@ -1,0 +1,118 @@
+diff --git a/ERP.Application/Cutting/DTOs/AvailableCuttingCarcassDto.cs b/ERP.Application/Cutting/DTOs/AvailableCuttingCarcassDto.cs
+new file mode 100644
+--- /dev/null
++++ b/ERP.Application/Cutting/DTOs/AvailableCuttingCarcassDto.cs
+@@ -0,0 +1,11 @@
++namespace ERP.Application.Cutting.DTOs;
++
++public class AvailableCuttingCarcassDto
++{
++    public Guid CarcassId { get; set; }
++    public Guid SlaughterId { get; set; }
++    public string SlaughterLotNumber { get; set; } = null!;
++    public DateTime SlaughterDate { get; set; }
++    public decimal InitialWeight { get; set; }
++    public decimal AvailableWeight { get; set; }
++}
+diff --git a/ERP.Application/Cutting/ICuttingService.cs b/ERP.Application/Cutting/ICuttingService.cs
+--- a/ERP.Application/Cutting/ICuttingService.cs
++++ b/ERP.Application/Cutting/ICuttingService.cs
+@@ -4,6 +4,8 @@ namespace ERP.Application.Cutting
+ {
+     public interface ICuttingService
+     {
++        Task<IReadOnlyList<AvailableCuttingCarcassDto>> GetAvailableCarcassesAsync(CancellationToken cancellationToken = default);
++
+         public Task<Guid> CreateAsync(CreateCuttingRequest request, CancellationToken cancellationToken = default);
+     }
+ }
+diff --git a/ERP.Infrastructure/Services/CuttingService.cs b/ERP.Infrastructure/Services/CuttingService.cs
+--- a/ERP.Infrastructure/Services/CuttingService.cs
++++ b/ERP.Infrastructure/Services/CuttingService.cs
+@@ -28,6 +28,30 @@ namespace ERP.Infrastructure.Services
+             _validator = validator;
+         }
+ 
++        public async Task<IReadOnlyList<AvailableCuttingCarcassDto>> GetAvailableCarcassesAsync(
++            CancellationToken cancellationToken = default)
++        {
++            return await _context.Carcasses
++                .AsNoTracking()
++                .Where(x => x.Status == CarcassStatus.Available ||
++                    x.Status == CarcassStatus.PartiallyCut)
++                .Select(x => new AvailableCuttingCarcassDto
++                {
++                    CarcassId = x.Id,
++                    SlaughterId = x.SlaughterId,
++                    SlaughterLotNumber = x.Slaughter.Lot.Number,
++                    SlaughterDate = x.Slaughter.SlaughterDate,
++                    InitialWeight = x.Weight,
++                    AvailableWeight = x.Weight -
++                        (x.CuttingCarcasses.Sum(item => (decimal?)item.Weight) ?? 0m)
++                })
++                .Where(x => x.AvailableWeight > 0m)
++                .OrderBy(x => x.SlaughterDate)
++                .ThenBy(x => x.SlaughterLotNumber)
++                .ThenBy(x => x.CarcassId)
++                .ToListAsync(cancellationToken);
++        }
++
+         public async Task<Guid> CreateAsync(
+             CreateCuttingRequest request,
+             CancellationToken cancellationToken = default)
+diff --git a/ERP.Api/Controllers/CuttingsController.cs b/ERP.Api/Controllers/CuttingsController.cs
+--- a/ERP.Api/Controllers/CuttingsController.cs
++++ b/ERP.Api/Controllers/CuttingsController.cs
+@@ -1,5 +1,6 @@
+ ﻿using ERP.Application.Cutting.DTOs;
+-using ERP.Infrastructure.Services;
++using ERP.Application.Cutting;
++using FluentValidation;
+ using Microsoft.AspNetCore.Authorization;
+ using Microsoft.AspNetCore.Mvc;
+ 
+@@ -10,25 +11,34 @@ namespace ERP.Api.Controllers
+     [Route("api/cuttings")]
+     public class CuttingsController : ControllerBase
+     {
+-        private readonly CuttingService _cuttingService;
++        private readonly ICuttingService _cuttingService;
+ 
+-        public CuttingsController(CuttingService cuttingService)
++        public CuttingsController(ICuttingService cuttingService)
+         {
+             _cuttingService = cuttingService;
+         }
+ 
++        [HttpGet("available-carcasses")]
++        public async Task<ActionResult<IReadOnlyList<AvailableCuttingCarcassDto>>> GetAvailableCarcassesAsync(
++            CancellationToken cancellationToken)
++        {
++            return Ok(await _cuttingService.GetAvailableCarcassesAsync(cancellationToken));
++        }
++
+         [HttpPost]
+         public async Task<IActionResult> CreateAsync(
+             [FromBody] CreateCuttingRequest request,
+             CancellationToken cancellationToken)
+         {
+-            var cuttingId = await _cuttingService.CreateAsync(
+-                request,
+-                cancellationToken);
+-
+-            return StatusCode(
+-                StatusCodes.Status201Created,
+-                new { Id = cuttingId });
++            try
++            {
++                var cuttingId = await _cuttingService.CreateAsync(request, cancellationToken);
++                return StatusCode(StatusCodes.Status201Created, new { Id = cuttingId });
++            }
++            catch (ValidationException exception)
++            {
++                return BadRequest(new { message = exception.Message });
++            }
+         }
+     }
+ }
+\ No newline at end of file

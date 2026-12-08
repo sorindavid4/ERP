@@ -1,0 +1,39 @@
+{
+  "page": {
+    "title": "Furnizori",
+    "subtitle": "Gestionează furnizorii de animale",
+    "addSupplier": "Adaugă furnizor",
+    "detailsTitle": "Detalii furnizor"
+  },
+  "fields": {
+    "name": "Denumire",
+    "taxIdentificationNumber": "Cod de identificare fiscală",
+    "registrationNumber": "Număr de înregistrare",
+    "address": "Adresă",
+    "phoneNumber": "Telefon"
+  },
+  "form": {
+    "taxIdentificationNumber": "CUI"
+  },
+  "table": {
+    "actions": "Acțiuni",
+    "receiveShipment": "Recepționează transport"
+  },
+  "deletion": {
+    "title": "Ștergere furnizor",
+    "confirmation": "Sigur dorești să ștergi acest furnizor?"
+  },
+  "validation": {
+    "nameRequired": "Introdu denumirea furnizorului.",
+    "nameMaxLength": "Denumirea poate avea maximum 200 de caractere."
+  },
+  "messages": {
+    "created": "Furnizorul a fost creat cu succes.",
+    "updated": "Furnizorul a fost actualizat cu succes.",
+    "deleted": "Furnizorul a fost șters cu succes.",
+    "saveFailed": "Nu s-a putut salva furnizorul.",
+    "deleteFailed": "Nu s-a putut șterge furnizorul.",
+    "loadFailed": "Nu s-a putut încărca furnizorul.",
+    "loadListFailed": "Nu s-au putut încărca furnizorii."
+  }
+}
